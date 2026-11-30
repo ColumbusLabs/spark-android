@@ -199,9 +199,17 @@ private fun Indicator(
             // The gauge would change and make the siblings move.
             .graphicsLayer { alpha = indicatorAlpha }
             .offset { animatedIndicatorOffset }
-            .border(
-                border = BorderStroke(size / 4, indicatorColor),
-                shape = SparkTheme.shapes.full,
+            .then(
+                if (customColor == Color.Unspecified) {
+                    Modifier.border(
+                        border = BorderStroke(size / 4, indicatorColor),
+                        shape = SparkTheme.shapes.full,
+                    )
+                } else {
+                    // Preserve the default ring inset so the surface knob stays the same size
+                    // without drawing a stroke of the custom color.
+                    Modifier.padding(size / 4)
+                },
             )
             .padding(1.dp) // to avoid the background from overflowing du to the clipping aliasing
             .clip(SparkTheme.shapes.full)
